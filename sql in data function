@@ -1,0 +1,47 @@
+create schema practicedb
+use practicedb;
+
+DROP TABLE IF EXISTS events;
+
+CREATE TABLE events (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    event_name VARCHAR(50),
+    event_date DATE
+);
+
+INSERT INTO events (event_name, event_date) VALUES
+('Music Festival', '2025-01-15'),
+('Tech Conference', '2025-02-20'),
+('Sports Meet', '2025-07-10'),
+('Food Carnival', '2025-08-05'),
+('Art Exhibition', '2025-04-12');
+
+SELECT * FROM events;
+
+--Use NOW() to display current date & time
+
+SELECT NOW() AS current_datetime;
+
+--Format event_date using DATE_FORMAT()
+
+SELECT 
+    event_name,
+    event_date,
+    DATE_FORMAT(event_date, '%M %d, %Y') AS formatted_date
+FROM events;
+
+--Extract YEAR and MONTH from event_date
+
+SELECT
+    event_name,
+    event_date,
+    YEAR(event_date) AS event_year,
+    MONTH(event_date) AS event_month
+FROM events;
+
+--Use CONCAT() to combine event_name and event_date
+
+SELECT
+    id,
+    CONCAT(event_name, ' - ', event_date) AS event_details
+FROM events;
